@@ -9,8 +9,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/gophish/gophish/config"
-
 	"github.com/gophish/gomail"
 	"github.com/jordan-wright/email"
 	"gopkg.in/check.v1"
@@ -265,9 +263,10 @@ func (s *ModelsSuite) TestMailLogGenerate(ch *check.C) {
 
 func (s *ModelsSuite) TestMailLogGenerateTransparencyHeaders(ch *check.C) {
 	s.config.ContactAddress = "test@test.com"
+	// Transparency headers have been removed - verify they are absent
 	expectedHeaders := map[string]string{
-		"X-Mailer":          config.ServerName,
-		"X-Gophish-Contact": s.config.ContactAddress,
+		"X-Mailer":          "",
+		"X-Gophish-Contact": "",
 	}
 	campaign := s.createCampaign(ch)
 	got := s.emailFromFirstMailLog(campaign, ch)

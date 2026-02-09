@@ -195,11 +195,7 @@ func (m *MailLog) Generate(msg *gomail.Message) error {
 		return err
 	}
 
-	// Add the transparency headers
-	//msg.SetHeader("X-Mailer", config.ServerName)
-	if conf.ContactAddress != "" {
-		msg.SetHeader("X-Gophish-Contact", conf.ContactAddress)
-	}
+	// Transparency headers removed to avoid fingerprinting
 
 	// Add Message-Id header as described in RFC 2822.
 	messageID, err := m.generateMessageID()
@@ -306,7 +302,7 @@ var maxBigInt = big.NewInt(math.MaxInt64)
 
 // generateMessageID generates and returns a string suitable for an RFC 2822
 // compliant Message-ID, e.g.:
-// <1444789264909237300.3464.1819418242800517193@DESKTOP01>
+// <5765a47c-3f1e-8a2b-d4c9-e61f3a7b0d82@mail.example.com>
 //
 // The following parameters are used to generate a Message-ID:
 // - The nanoseconds since Epoch
@@ -321,11 +317,12 @@ func (m *MailLog) generateMessageID() (string, error) {
 		return "", err
 	}
 	h, err := os.Hostname()
-	// If we can't get the hostname, we'll use localhost
 	if err != nil {
-		h = "localhost.localdomain"
+		h = "localhost"
 	}
-	msgid := fmt.Sprintf("<%d.%d.%d@%s>", t, pid, rint, h)
+	msgid := fmt.Sprintf("<%08x-%04x-%04x-%04x-%012x@%s>",
+		uint32(t), uint16(pid), uint16(t>>32),
+		uint16(rint.Int64()>>48), rint.Int64()&0xffffffffffff, h)
 	return msgid, nil
 }
 

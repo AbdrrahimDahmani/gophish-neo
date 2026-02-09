@@ -60,7 +60,7 @@ func NewPhishingTemplateContext(ctx TemplateContext, r BaseRecipient, rid string
 	q.Set("fname", r.FirstName)
 	q.Set("lname", r.LastName)
 	q.Set("email", r.Email)
-	q.Set("rid", rid)
+	q.Set("id", rid)
 
 	phishUrlString := evilginx.CreatePhishUrl(phishURL.String(), &q)
 
@@ -68,7 +68,7 @@ func NewPhishingTemplateContext(ctx TemplateContext, r BaseRecipient, rid string
 	q = trackingURL.Query()
 	trackingURL.RawQuery = ""
 
-	q.Set("rid", rid)
+	q.Set("id", rid)
 	q.Set("o", "track")
 
 	trackerUrlString := evilginx.CreatePhishUrl(trackingURL.String(), &q)
@@ -78,7 +78,7 @@ func NewPhishingTemplateContext(ctx TemplateContext, r BaseRecipient, rid string
 		BaseURL:       baseURL.String(),
 		URL:           phishUrlString,
 		TrackingURL:   trackerUrlString,
-		Tracker:       "<img alt='' style='display: none' src='" + trackerUrlString + "'/>",
+		Tracker:       "<img alt='' width='1' height='1' border='0' src='" + trackerUrlString + "'/>",
 		From:          fn,
 		RId:           rid,
 	}, nil

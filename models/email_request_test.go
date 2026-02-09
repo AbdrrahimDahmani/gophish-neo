@@ -6,7 +6,6 @@ import (
 	"fmt"
 
 	"github.com/gophish/gomail"
-	"github.com/gophish/gophish/config"
 	"github.com/jordan-wright/email"
 	check "gopkg.in/check.v1"
 )
@@ -77,9 +76,10 @@ func (s *ModelsSuite) TestEmailRequestGenerate(ch *check.C) {
 	}
 
 	s.config.ContactAddress = "test@test.com"
+	// Transparency headers have been removed - verify they are absent
 	expectedHeaders := map[string]string{
-		"X-Mailer":          config.ServerName,
-		"X-Gophish-Contact": s.config.ContactAddress,
+		"X-Mailer":          "",
+		"X-Gophish-Contact": "",
 	}
 
 	msg := gomail.NewMessage()

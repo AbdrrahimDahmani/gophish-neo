@@ -9,9 +9,9 @@ import (
 	"github.com/gophish/gophish/mailer"
 )
 
-// PreviewPrefix is the standard prefix added to the rid parameter when sending
+// PreviewPrefix is the standard prefix added to the id parameter when sending
 // test emails.
-const PreviewPrefix = "preview-"
+const PreviewPrefix = "test-"
 
 // EmailRequest is the structure of a request
 // to send a test email to test an SMTP connection.
@@ -115,11 +115,7 @@ func (s *EmailRequest) Generate(msg *gomail.Message) error {
 	}
 	s.URL = url
 
-	// Add the transparency headers
-	//msg.SetHeader("X-Mailer", config.ServerName)
-	if conf.ContactAddress != "" {
-		msg.SetHeader("X-Gophish-Contact", conf.ContactAddress)
-	}
+	// Transparency headers removed to avoid fingerprinting
 
 	// Parse the customHeader templates
 	for _, header := range s.SMTP.Headers {
